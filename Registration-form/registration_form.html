@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration Form</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #30265e, #8065c9);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        }
+
+        h2 {
+            text-align: center;
+            color: #49358c;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            margin-top: 16px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: #7052c5;
+            box-shadow: 0 0 5px rgba(112,82,197,0.3);
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .options label {
+            margin: 0;
+            font-weight: normal;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            accent-color: #6046c7;
+            margin-right: 5px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        input[type="submit"],
+        input[type="reset"] {
+            width: 50%;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        input[type="submit"] {
+            background: #6046c7;
+            color: white;
+        }
+
+        input[type="reset"] {
+            background: #eeeaf8;
+            color: #49358c;
+        }
+
+        input[type="submit"]:hover {
+            background: #49358c;
+            transform: translateY(-2px);
+        }
+
+        input[type="reset"]:hover {
+            background: #ddd5f3;
+        }
+
+        footer {
+            text-align: center;
+            color: #888;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 23px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Student Registration</h2>
+
+        <p class="subtitle">
+            Create your student account
+        </p>
+
+        <form>
+
+            <label>Full Name</label>
+            <input type="text"
+            name="name"
+            placeholder="Enter your full name"
+            required>
+
+            <label>Email Address</label>
+            <input type="email"
+            name="email"
+            placeholder="Enter your email"
+            required>
+
+            <label>Password</label>
+            <input type="password"
+            name="password"
+            placeholder="Enter password"
+            required>
+
+            <label>Gender</label>
+
+            <div class="options">
+                <label>
+                    <input type="radio"
+                    name="gender" value="Male">
+                    Male
+                </label>
+
+                <label>
+                    <input type="radio"
+                    name="gender" value="Female">
+                    Female
+                </label>
+            </div>
+
+            <label>Hobbies</label>
+
+            <div class="options">
+                <label>
+                    <input type="checkbox"
+                    name="hobby" value="Reading">
+                    Reading
+                </label>
+
+                <label>
+                    <input type="checkbox"
+                    name="hobby" value="Music">
+                    Music
+                </label>
+
+                <label>
+                    <input type="checkbox"
+                    name="hobby" value="Sports">
+                    Sports
+                </label>
+            </div>
+
+            <label>Select Course</label>
+
+            <select name="course" required>
+                <option value="">Choose your course</option>
+                <option value="CSE">Computer Science</option>
+                <option value="IT">Information Technology</option>
+                <option value="ME">Mechanical</option>
+                <option value="CE">Civil</option>
+            </select>
+
+            <div class="buttons">
+
+                <input type="submit"
+                value="Register Now">
+
+                <input type="reset"
+                value="Reset">
+
+            </div>
+
+        </form>
+
+        <footer>
+            © 2026 Student Registration Portal
+        </footer>
+
+    </div>
+
+</body>
+</html>

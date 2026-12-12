@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Practical</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            /*background: linear-gradient(135deg, #667eea, #764ba2);*/
+            background-color: #667eea;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container {
+            background-color: white;
+            width: 400px;
+    
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            color: #5a4fcf;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 80%;
+            padding: 12px;
+            margin-top: 10px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 15px;
+            margin: 8px 3px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background-color: #4834a3;
+            transform: scale(1.05);
+        }
+
+        #result {
+            color: #333;
+            background-color: #f0f0ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>JavaScript Operations</h2>
+
+    <label>Enter a Number:</label>
+    <br>
+
+    <input type="number" id="num" placeholder="Enter number">
+
+    <br><br>
+
+    <button onclick="checkPrime()">Prime Check</button>
+
+    <button onclick="factorial()">Factorial</button>
+
+    <button onclick="table()">Multiplication Table</button>
+
+    <h3 id="result">Result will appear here</h3>
+
+</div>
+
+<script>
+
+function checkPrime() {
+
+    let n = Number(document.getElementById("num").value);
+    let flag = true;
+
+    if (n <= 1) {
+        flag = false;
+    }
+    else {
+        for (let i = 2; i <= Math.sqrt(n); i++) {
+            if (n % i == 0) {
+                flag = false;
+                break;
+            }
+        }
+    }
+
+    if (flag == true) {
+        document.getElementById("result").innerHTML =
+        n + " is a Prime Number";
+    }
+    else {
+        document.getElementById("result").innerHTML =
+        n + " is Not a Prime Number";
+    }
+
+}
+
+function factorial() {
+
+    let n = Number(document.getElementById("num").value);
+    let fact = 1;
+
+    if (!Number.isInteger(n) || n < 0) {
+        document.getElementById("result").innerHTML =
+        "Enter a non-negative integer";
+        return;
+    }
+
+    for (let i = 1; i <= n; i++) {
+        fact = fact * i;
+    }
+
+    document.getElementById("result").innerHTML =
+    "Factorial = " + fact;
+
+}
+
+function table() {
+
+    let n = Number(document.getElementById("num").value);
+    let output = "";
+
+    if (!Number.isInteger(n)) {
+        document.getElementById("result").innerHTML =
+        "Enter a valid integer";
+        return;
+    }
+
+    for (let i = 1; i <= 10; i++) {
+
+        output += n + " x " + i + " = " +
+        (n * i) + "<br>";
+
+    }
+
+    document.getElementById("result").innerHTML = output;
+
+}
+
+</script>
+
+</body>
+</html>
